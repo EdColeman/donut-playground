@@ -1,0 +1,30 @@
+package templates
+
+import "github.com/a-h/templ"
+
+templ Layout(title string) {
+	<!DOCTYPE html>
+	<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>{ title }</title>
+		<script src="https://unpkg.com/htmx.org@2.0.4/dist/htmx.min.js"></script>
+		<link rel="stylesheet" href="/public/styles.css">
+		<style>
+			@tailwind base;
+			@tailwind components;
+			@tailwind utilities;
+		</style>
+	</head>
+	<body class="bg-zinc-950 text-zinc-100">
+		<div class="max-w-4xl mx-auto p-6">
+			<header class="mb-8">
+				<h1 class="text-4xl font-bold text-emerald-400">NOTAM Explorer</h1>
+				<p class="text-zinc-400">HTMX + Templ + AWS Lambda Skeleton</p>
+			</header>
+			{ children... }
+		</div>
+	</body>
+	</html>
+}
