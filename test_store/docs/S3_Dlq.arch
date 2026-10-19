@@ -1,0 +1,38 @@
+title: message retry service
+status: exploring
+updated: 2026-10-17
+
+problem:
+  Receive messages published to a SQS queue. Periodically retry messages until
+  accepted, explicity denied or timeout exceded.
+
+requirements:
+  - messages from SQS are stored with metadata and encrypted payload
+  - retry should be oldest to newest
+  - optional: 
+    - check metadata coi groups peridically instead of timestamp 
+    - peridically check metadata::id to see if id added to remove list
+  - retry can be prioritized by metadata attributes (data type, coi groups)
+  - metrics include:
+    - meter of messages received in last x units
+    - meter of messages accepted in last cycle
+    - count of files in queue
+    - count of files, binned by time 
+  - provide audit record of messages received and disposition status
+  - provide a rest endpoint for status
+  - provide a rest endpoint for administration\
+    - modify hold timeout
+    - modify retry rate
+
+# queued message metadata schema  
+QueuedMsgMetadata: object
+  id: string
+  # one of ckey | aid | cois | class must be provide
+  ckey?: string
+  aid?: string
+  cois?: string[]
+  class?: string
+  # date time message first queued
+  received: string
+  # s3 file of encrypted data.
+  s3_path: 
